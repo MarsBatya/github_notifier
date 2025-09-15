@@ -35,7 +35,7 @@ def verify_signature(
 
 
 def send_telegram_message(token: str, chat_id: str, message: str) -> bool:
-    """Send message to Telegram chat."""
+    """Send a message to a Telegram chat using the provided token and chat ID."""
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = {"chat_id": chat_id, "text": message, "parse_mode": "Markdown"}
 
