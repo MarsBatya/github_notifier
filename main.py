@@ -59,7 +59,7 @@ def format_push_message(data: dict) -> str:
     commits = data["commits"]
     commit_count = len(commits)
 
-    message = f"🔄 *New Push to [{repo_name}]({repo_url})*\n\n"
+    message = f"🔄 *New Push to* [{repo_name}]({repo_url})\n\n"
     message += f"🌿 Branch: `{ref}`\n"
     message += f"👤 Pushed by: {pusher}\n"
     message += f"📝 Commits: {commit_count}\n\n"
