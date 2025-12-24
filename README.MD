@@ -4,6 +4,8 @@
 [![Flask](https://img.shields.io/badge/Flask-2.3+-green.svg)](https://flask.palletsprojects.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+<img width="1024" height="1024" alt="Image" src="https://github.com/user-attachments/assets/13e64442-d250-422e-b075-1195838ea52e" />
+
 > **Get instant Telegram notifications for your private GitHub repository commits!**
 
 Never miss a commit again. This lightweight webhook server bridges GitHub push events directly to your Telegram chat with beautifully formatted notifications.
