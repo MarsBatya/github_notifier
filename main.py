@@ -59,7 +59,7 @@ def format_push_message(data: dict) -> str:
     commits = data["commits"]
     commit_count = len(commits)
 
-    message = f"🔄 *New Push to* [{repo_name}]({repo_url})\n\n"
+    message = f"🔄 *New* [Push]({data['compare']}) *to* [{repo_name}]({repo_url})\n\n"
     message += f"🌿 Branch: `{ref}`\n"
     message += f"👤 Pushed by: {pusher}\n"
     message += f"📝 Commits: {commit_count}\n\n"
@@ -72,11 +72,18 @@ def format_push_message(data: dict) -> str:
         commit_url = commit["url"]
 
         message += f"• [{short_sha}]({commit_url}) {message_text} - {author}\n"
+        for emoji, files in {
+            "🆕": commit["added"],
+            "✏️": commit["modified"],
+            "❌": commit["removed"],
+        }.items():
+            for filename in files:
+                message += f"    {emoji} `{filename}`\n"
 
     if len(commits) > 5:
         message += f"... and {len(commits) - 5} more commits\n"
 
-    return message
+    return message[:4096]
 
 
 # @app.route("/webhook", methods=["POST"])
