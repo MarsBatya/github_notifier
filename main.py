@@ -44,7 +44,7 @@ def send_telegram_message(token: str, chat_id: str, message: str) -> bool:
         response.raise_for_status()
         return True
     except requests.exceptions.RequestException as e:
-        print(f"Error sending Telegram message: {e}")
+        log.warning("Error sending Telegram message: %s", e)
         return False
 
 
@@ -73,17 +73,19 @@ def format_push_message(data: dict) -> str:
 
         message += f"• [{short_sha}]({commit_url}) {message_text} - {author}\n"
         for emoji, files in {
-            "🆕": commit["added"],
-            "✏️": commit["modified"],
             "❌": commit["removed"],
+            "✏️": commit["modified"],
+            "🆕": commit["added"],
         }.items():
-            for filename in files:
+            for filename in files[:15]:
                 message += f"    {emoji} `{filename}`\n"
+            if len(files) > 15:
+                message += f"    {emoji} ... and {len(files) - 15} more files\n"
 
     if len(commits) > 5:
         message += f"... and {len(commits) - 5} more commits\n"
 
-    return message[:4096]
+    return message[:4090]
 
 
 # @app.route("/webhook", methods=["POST"])
@@ -118,9 +120,9 @@ def github_webhook() -> Literal["OK"]:
         message = format_push_message(data)
 
         if send_telegram_message(token, chat_id, message):
-            print("Notification sent successfully")
+            log.warning("Notification sent successfully")
         else:
-            print("Failed to send notification")
+            log.warning("Failed to send notification")
 
     elif event_type == "ping":
         # GitHub sends a ping event when webhook is first created
@@ -163,8 +165,8 @@ def main() -> None:
 
     # Check if required environment variables are set
     if not all([telegram_bot_token, telegram_chat_id]):
-        print("Error: Missing required environment variables")
-        print("Please set: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID")
+        log.warning("Error: Missing required environment variables")
+        log.warning("Please set: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID")
         exit(1)
 
     app.secret_key = os.urandom(24)
